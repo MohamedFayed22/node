@@ -1,0 +1,56 @@
+console.log({
+    file: __filename,
+    dir: __dirname,
+  }) // 1.
+
+console.log(path.basename('/user/files/report.pdf')); // 2
+
+console.log(path.format({
+    dir: "/folder", name: "app", ext: ".js"
+})) // 3
+
+console.log('extname file:', path.extname("/docs/readme.md")) // 4
+
+console.log(path.parse("/home/app/main.js")); // 5
+function getNameAndExt(filePath){
+    const data = path.parse("/home/app/main.js");
+    console.log({
+        Name: data.name,
+        EXT: data.ext
+    })
+}
+getNameAndExt() // 5
+
+console.log(path.isAbsolute("/home/user/file.txt")) // 6
+
+console.log(path.join("src", "components", "App.js")); // 7
+
+console.log(path.resolve('./index.js')); // 8
+
+console.log(path.join("/folder1", "folder2/file.txt")); // 9
+
+// unlink delete file  //10
+
+// mkdirSync create file // 11
+
+const EventEmitter = require('node:events');
+
+const event = new EventEmitter();
+
+event.on('start', () => {
+    console.log('Welcome event triggered');
+});
+event.emit('start')  // 12
+
+event.on('login', (username) => {
+    console.log(`User logged in: ${username}`)
+})
+event.emit('login', 'Ahmed');  // 13
+
+// readFileSync => from fs to get content // 14
+
+// writeFile => from fs to write content // 15
+
+// existsSync => from fs to check file exists// 16
+
+// os.platform => from os to get which os I use // 17
